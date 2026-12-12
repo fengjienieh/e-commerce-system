@@ -3,7 +3,7 @@
 An e-commerce frontend application built with Reactand JavaScript as a personal learning project.
 
 ## Live Demo
-[View Live Demo](https://e-commerce-system.vercel.app)
+[View Live Demo](https://e-commerce-system-indol-kappa.vercel.app/)
 
 ## Overview
 
