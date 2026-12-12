@@ -2,6 +2,9 @@
 
 An e-commerce frontend application built with Reactand JavaScript as a personal learning project.
 
+## Live Demo
+[View Live Demo](https://e-commerce-system.vercel.app)
+
 ## Overview
 
 This project was developed to practice React fundamentals, component-based development, state management, API integration, and data persistence.
