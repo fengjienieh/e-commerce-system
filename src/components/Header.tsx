@@ -1,6 +1,15 @@
 import { useState } from "react"
 import { Link } from 'react-router'
-function Header({setSearchValue, cartIDList}){
+import type { CartItem } from "../types/cart"
+
+interface HeaderProps{
+    setSearchValue: (
+        value: string
+    ) => void
+    cartIDList: CartItem[]
+}
+
+function Header({setSearchValue, cartIDList}: HeaderProps){
     /* store searching content */
     const[tempSearchValue, setTempSearchValue] = useState('')
 

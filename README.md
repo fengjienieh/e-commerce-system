@@ -1,6 +1,6 @@
 # React E-Commerce System
 
-An e-commerce frontend application built with Reactand JavaScript as a personal learning project.
+An e-commerce frontend application built with React and TypeScript as a personal learning project.
 
 ## Live Demo
 [View Live Demo](https://e-commerce-system-indol-kappa.vercel.app/)
@@ -53,34 +53,38 @@ Users can browse products, search and filter items, manage their shopping cart, 
 ## Tech Stack
 
 - React
-- JavaScript (ES6+)
+- TypeScript
+- Vite
 - Tailwind CSS
 - React Router
-- Vite
-- DummyJSON REST API
+- DummyJSON API
 - LocalStorage
+- ESLint
 
 ## Project Structure
 
 ```
 src/
 ├── components/
-│   ├── Header.jsx
-│   ├── LeftBar.jsx
-│   ├── ItemList.jsx
-│   ├── ItemCard.jsx
-│   ├── CartItemList.jsx
-│   ├── CartItemCard.jsx
-│   ├── CartRightBar.jsx
-│   └── QuantityBtn.jsx
+│   ├── Header.tsx
+│   ├── LeftBar.tsx
+│   ├── ItemList.tsx
+│   ├── ItemCard.tsx
+│   ├── CartItemList.tsx
+│   ├── CartItemCard.tsx
+│   ├── CartRightBar.tsx
+│   └── QuantityBtn.tsx
 ├── hooks/
-│   └── useProducts.jsx
+│   └── useProducts.ts
 ├── pages/
-│   ├── Home.jsx
-│   └── Cart.jsx
-├── App.jsx
+│   ├── Home.tsx
+│   └── Cart.tsx
+├── types/
+│   ├── products.ts
+│   └── cart.ts
+├── App.tsx
 ├── App.css
-└── main.jsx
+└── main.tsx
 ```
 
 ## Getting Started
@@ -97,6 +101,12 @@ Start the development server:
 npm run dev
 ```
 
+Run TypeScript type checking:
+
+```bash
+npm run typecheck
+```
+
 Run ESLint:
 
 ```bash
@@ -111,7 +121,7 @@ npm run build
 
 ## What I Learned
 
-Through this project, I practiced:
+### React and JavaScript
 
 - Building reusable React components
 - Managing state with useState and useEffect
@@ -124,6 +134,14 @@ Through this project, I practiced:
 - Persisting application state using LocalStorage
 - Handling loading states and API errors
 
+### TypeScript and Development Tools
+
+- Migrating a JavaScript project to TypeScript
+- Using interfaces, type aliases, union types, and generics
+- Typing React props, state, and callback functions
+- Using type inference and type narrowing
+- Configuring TypeScript, ESLint, and Git branches
+
 ## Current Limitations
 
 - The application is primarily designed for desktop browsers.
@@ -133,7 +151,7 @@ Through this project, I practiced:
 
 ## Future Plans
 
-- [ ] Migrate from JavaScript to TypeScript
+- [x] Migrate from JavaScript to TypeScript
 - [ ] Refactor state management using Context API
 - [ ] Implement useReducer for shopping cart operations
 - [ ] Improve responsive design
@@ -146,6 +164,7 @@ Through this project, I practiced:
 | Version | Description |
 | --- | --- |
 | v1.0.0 | Initial JavaScript version |
+| v1.1.0 | TypeScript migration and ESLint configuration |
 
 ## Data Source
 

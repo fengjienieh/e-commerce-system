@@ -1,13 +1,21 @@
-function CartRightBar({productsList, cartIDList, selectList}){
+import type { CartItem } from "../types/cart"
+import type { Product } from "../types/products"
 
-    let subtotal = cartIDList.filter((cartItem) => selectList.includes(cartItem.id))
+interface CartRightBarProps{
+    productsList: Product[]
+    cartIDList: CartItem[]
+    selectList: number[]
+}
+function CartRightBar({productsList, cartIDList, selectList}: CartRightBarProps){
+
+    const subtotal = cartIDList.filter((cartItem) => selectList.includes(cartItem.id))
         .reduce((total, cartItemReduce) => {
             const getPrice = productsList.find((item) => cartItemReduce.id === item.id)
             return total + cartItemReduce.quantity * (getPrice?.price ?? 0)
         }, 0)
         
 
-    let shipping = subtotal >= 100 || selectList.length === 0 ? 0 : 12
+    const shipping = subtotal >= 100 || selectList.length === 0 ? 0 : 12
     
     return(
         <div className="w-100 h-121 shrink-0 bg-white p-6 mt-3">

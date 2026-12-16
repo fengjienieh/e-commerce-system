@@ -1,5 +1,19 @@
 import ItemCard from "./ItemCard"
-function ItemList({finalDisplay, cartIDList, AddtoCart, ChangeQuantity}){
+import type { Product } from "../types/products"
+import type { CartItem, CartOperation } from "../types/cart"
+
+interface ItemListProps{
+  finalDisplay: Product[]
+  cartIDList: CartItem[]
+  AddtoCart:(
+    item: Product
+  ) => void
+  ChangeQuantity:(
+    item: CartItem,
+    operation: CartOperation
+  ) => void
+}
+function ItemList({finalDisplay, cartIDList, AddtoCart, ChangeQuantity}:ItemListProps){
     return(
       <>{finalDisplay.length > 0 
         ? finalDisplay.map((item) => {

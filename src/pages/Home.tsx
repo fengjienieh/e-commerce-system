@@ -1,13 +1,27 @@
 import { useState } from 'react'
-import ItemList from '../components/ItemList.jsx'
-import LeftBar from '../components/LeftBar.jsx'
-import Header from '../components/Header.jsx'
+import ItemList from '../components/ItemList'
+import LeftBar from '../components/LeftBar'
+import Header from '../components/Header'
 import '../App.css'
+import type { Category, Product, SortType } from '../types/products'
+import type { CartItem, CartOperation } from '../types/cart'
+import type { Dispatch, SetStateAction } from 'react'
 
-function Home({productsList, cartIDList, categories, setCartIDList, ChangeQuantity}) {
+interface HomeProps{
+    productsList: Product[]
+    cartIDList: CartItem[]
+    categories: Category[]
+    setCartIDList: Dispatch<SetStateAction<CartItem[]>> 
+    ChangeQuantity: (
+        item: CartItem,
+        operation: CartOperation
+    ) => void
+}
+
+function Home({productsList, cartIDList, categories, setCartIDList, ChangeQuantity}: HomeProps) {
 
     const[filterName, setFilterName] = useState('all')
-    const[sort, setSort] = useState('none')
+    const[sort, setSort] = useState<SortType>('none')
     const[searchValue, setSearchValue] = useState('')
 
     const finalDisplay = productsList
@@ -18,7 +32,7 @@ function Home({productsList, cartIDList, categories, setCartIDList, ChangeQuanti
             ? 0
             : sort === 'lowToHigh' ? a.price - b.price : b.price - a.price)
 
-    function AddtoCart(addingItem){
+    function AddtoCart(addingItem: Product){
         setCartIDList(prev => [...prev, {id: addingItem.id, quantity: 1, stock: addingItem.stock}])
     }
 

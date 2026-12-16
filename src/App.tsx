@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react'
 import { Routes, Route } from 'react-router'
-import useProducts from './hooks/useProducts.jsx'
-import Cart from './pages/Cart.jsx'
+import useProducts from './hooks/useProducts.ts'
+import Cart from './pages/Cart'
 import './App.css'
-import Home from './pages/Home.jsx'
+import Home from './pages/Home'
+import type { CartItem, CartOperation } from './types/cart'
 
 function App() {
   const { productsList, categories, loading, error } = useProducts()
   /* get cart items */
-  const[cartIDList, setCartIDList] = useState(() => {
+  const[cartIDList, setCartIDList] = useState<CartItem[]>(() => {
     const savedCart = localStorage.getItem('cart')
     return savedCart ? JSON.parse(savedCart) : []
     }
@@ -18,7 +19,7 @@ function App() {
   }, [cartIDList])
 
   /* get selected items in cart */
-  const[selectList, setSelectList] = useState(() => {
+  const[selectList, setSelectList] = useState<number[]>(() => {
       const savedSelect = localStorage.getItem('cartSelect')
       return savedSelect ? JSON.parse(savedSelect) : []
   })
@@ -26,8 +27,8 @@ function App() {
       localStorage.setItem('cartSelect', JSON.stringify(selectList))
   }, [selectList])
 
-  function ChangeQuantity(changingItem, operation){
-    setCartIDList(prev => prev.map((item) => {
+  function ChangeQuantity(changingItem: CartItem, operation: CartOperation){
+    setCartIDList(prev => prev.map(item => {
       if(changingItem.id === item.id){
         if(operation === '+'){
           return item.quantity < item.stock ? {...item, quantity: item.quantity + 1} : item
@@ -45,7 +46,7 @@ function App() {
       operation === 'delete' ||
       (operation === '-' && changingItem.quantity === 1)
     ){
-      setSelectList(prev => 
+      setSelectList((prev:number[]) => 
         prev.filter(item => item !== changingItem.id)
       )
     }

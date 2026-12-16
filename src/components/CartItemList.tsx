@@ -1,5 +1,20 @@
+import type { CartItem, CartOperation } from "../types/cart"
+import type { Product } from "../types/products"
 import CartItemCard from "./CartItemCard"
 import { Link } from "react-router"
+import type { Dispatch, SetStateAction } from "react"
+
+interface CartItemListProps{
+    productsList: Product[]
+    cartIDList: CartItem[]
+    ChangeQuantity: (
+        item: CartItem,
+        operation: CartOperation
+    ) => void
+    selectList: number[]
+    setSelectList: Dispatch<SetStateAction<number[]>>
+    setCartIDList: Dispatch<SetStateAction<CartItem[]>>
+}
 
 function EmptyCart(){
     return(
@@ -12,14 +27,14 @@ function EmptyCart(){
     )
 }
     
-function CartItemList({productsList, cartIDList, ChangeQuantity, selectList, setSelectList, setCartIDList}){
+function CartItemList({productsList, cartIDList, ChangeQuantity, selectList, setSelectList, setCartIDList}: CartItemListProps){
 
-    let selectedAll = cartIDList.length > 0 && 
+    const selectedAll = cartIDList.length > 0 && 
             cartIDList.every(item => 
                 selectList.includes(item.id)
     )
 
-    function AddtoSelect(id){
+    function AddtoSelect(id: number){
         setSelectList(prev => 
                     prev.includes(id) 
                     ? prev.filter(item => item !== id)
@@ -61,8 +76,7 @@ function CartItemList({productsList, cartIDList, ChangeQuantity, selectList, set
                             cartItem = {cartItem}
                             ChangeQuantity = {ChangeQuantity}
                             AddtoSelect = {AddtoSelect}
-                            selectList = {selectList}
-                            setSelectList = {setSelectList}/>)
+                            selectList = {selectList}/>)
                     })
                 : <EmptyCart />}
 

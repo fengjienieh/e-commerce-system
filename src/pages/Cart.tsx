@@ -1,8 +1,23 @@
 import { Link } from "react-router"
 import CartRightBar from "../components/CartRightBar"
 import CartItemList from "../components/CartItemList"
+import type { Product } from "../types/products"
+import type { CartItem, CartOperation } from "../types/cart"
+import type { Dispatch, SetStateAction } from "react"
 
-function Cart({productsList, cartIDList, ChangeQuantity, setCartIDList, selectList, setSelectList}){
+interface CartProps{
+    productsList: Product[]
+    cartIDList: CartItem[]
+    ChangeQuantity:(
+        item: CartItem,
+        operation: CartOperation
+    ) => void
+    setCartIDList: Dispatch<SetStateAction<CartItem[]>>
+    selectList: number[]
+    setSelectList: Dispatch<SetStateAction<number[]>>
+}
+
+function Cart({productsList, cartIDList, ChangeQuantity, setCartIDList, selectList, setSelectList}: CartProps){
 
     return(
     <>

@@ -1,14 +1,15 @@
 import { useState, useEffect } from 'react'
+import type { Product, Category, ProductsResponse } from '../types/products'
 
 function useProducts(){
 
-    const[productsList, setProductsList] = useState([])
-    const[categories, setCategories] = useState([])  
+    const[productsList, setProductsList] = useState<Product[]>([])
+    const[categories, setCategories] = useState<Category[]>([])  
 
     const [productsLoading, setProductsLoading] = useState(true)
     const [categoriesLoading, setCategoriesLoading] = useState(true)
     const loading = productsLoading || categoriesLoading
-    const [error, setError] = useState(null)
+    const [error, setError] = useState<string | null>(null)
     
     //get products from dummyJSON
     useEffect(() => {
@@ -18,7 +19,7 @@ function useProducts(){
                 if (!response.ok) {
                     throw new Error(`HTTP error: ${response.status}`)
                 }
-                const data = await response.json()
+                const data: ProductsResponse = await response.json()
                 setProductsList(data.products)
             }catch{
                 setError('Failed to load products')
@@ -28,7 +29,6 @@ function useProducts(){
         }
         getProducts()
     },[])
-
     useEffect(() => {
         fetch('https://dummyjson.com/products/categories')
         .then(res => {
@@ -37,7 +37,7 @@ function useProducts(){
             }
             return res.json()
         })
-        .then(data => {setCategories(data)})
+        .then((data: Category[]) => {setCategories(data)})
         .catch(() => setError('Failed to load categories'))
         .finally(() => setCategoriesLoading(false))
     },[])

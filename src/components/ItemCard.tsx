@@ -1,11 +1,25 @@
 import { useState } from "react"
 import QuantityBtn from "./QuantityBtn"
+import type { CartItem, CartOperation } from "../types/cart"
+import type { Product } from "../types/products"
 
-function ItemCard({AddtoCart, ChangeQuantity, cartItem, item}){
+interface ItemCardProps{
+  AddtoCart: (
+    value: Product
+  ) => void
+  ChangeQuantity:(
+    item: CartItem,
+    operation: CartOperation
+  ) => void
+  cartItem: CartItem | undefined
+  item: Product
+}
+
+function ItemCard({AddtoCart, ChangeQuantity, cartItem, item}: ItemCardProps){
 
   const[imgIndex, setImgIndex] = useState(0)
 
-  function ChangeImage(operation){
+  function ChangeImage(operation: 0 | 1){
     setImgIndex(prev => operation 
       ? prev + 1 < item.images.length ? prev + 1 : 0
       : prev - 1 >= 0 ? prev - 1 : item.images.length - 1)
@@ -80,7 +94,7 @@ function ItemCard({AddtoCart, ChangeQuantity, cartItem, item}){
           }
         </div>
         {/* disable + button if quantity equal with stock */}
-        {cartItem?.quantity > 0
+        {cartItem && cartItem.quantity > 0
           ? <QuantityBtn item={item} cartItem={cartItem} ChangeQuantity={ChangeQuantity}/>
           : <button onClick={() => AddtoCart(item)} disabled={item.stock === 0}
               className='w-28 h-9 bg-amber-300 mr-5 rounded-lg cursor-pointer 
