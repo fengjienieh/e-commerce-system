@@ -1,4 +1,18 @@
-function LeftBar({filterName, categories, setFilterName, sort , setSort}){
+import type { Category, SortType } from "../types/products"
+
+interface LeftBarProps{
+  filterName: string
+  categories: Category[]
+  setFilterName: (
+    value: string
+  ) => void
+  sort: SortType
+  setSort: (
+    value: SortType
+  ) => void
+}
+
+function LeftBar({filterName, categories, setFilterName, sort, setSort}: LeftBarProps){
 
     return(
         <div className='w-90 h-[88%] bg-white fixed top-28 left-3 p-5 flex flex-col'>

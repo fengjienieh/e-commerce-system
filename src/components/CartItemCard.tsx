@@ -1,6 +1,21 @@
+import type { CartItem, CartOperation } from "../types/cart"
+import type { Product } from "../types/products"
 import QuantityBtn from "./QuantityBtn"
 
-function CartItemCard({productsItem, cartItem, ChangeQuantity, AddtoSelect, selectList}){
+interface CartItemCardProps{
+    productsItem: Product
+    cartItem: CartItem
+    ChangeQuantity:(
+        item: CartItem,
+        operation: CartOperation
+    ) => void
+    AddtoSelect:(
+        item: number
+    ) => void
+    selectList: number[]
+}
+
+function CartItemCard({productsItem, cartItem, ChangeQuantity, AddtoSelect, selectList}:CartItemCardProps){
 
     return(
         <div className="flex bg-white mb-2 justify-between items-center">
